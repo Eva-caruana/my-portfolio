@@ -1,0 +1,136 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 24px 40px;
+  transition: background-color 0.3s ease, padding 0.3s ease;
+}
+
+.navbar-scrolled {
+  background-color: rgba(0, 0, 0, 0.95);
+  padding: 16px 40px;
+  border-bottom: 1px solid #202020;
+  backdrop-filter: blur(8px);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.navbar-logo {
+  font-family: var(--font-grotesk);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: -0.5px;
+}
+
+.navbar-dot {
+  color: var(--color-green);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+}
+
+.navbar-link {
+  font-family: var(--font-grotesk);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-platinum);
+  transition: color 0.2s ease;
+}
+
+.navbar-link:hover {
+  color: var(--color-green);
+}
+
+.navbar-cv-btn {
+  display: inline-block;
+  font-family: var(--font-grotesk);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-bg);
+  background-color: var(--color-green);
+  padding: 10px 20px;
+  transition: background-color 0.2s ease;
+}
+
+.navbar-cv-btn:hover {
+  background-color: var(--color-green-light);
+}
+
+.navbar-menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.navbar-menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-white);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.navbar-menu-btn.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar-menu-btn.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-menu-btn.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 20px 24px;
+  }
+
+  .navbar-scrolled {
+    padding: 14px 24px;
+  }
+
+  .navbar-menu-btn {
+    display: flex;
+  }
+
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: var(--color-bg);
+    padding: 24px;
+    gap: 20px;
+    border-bottom: 1px solid var(--color-bg-dark);
+  }
+
+  .navbar-links-open {
+    display: flex;
+  }
+}

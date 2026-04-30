@@ -1,0 +1,25 @@
+# Variables d'environnement
+.env
+
+# Instructions Claude (usage local uniquement)
+CLAUDE.md
+
+# Dépendances
+node_modules
+
+# Build
+dist
+
+# Logs yarn
+yarn-debug.log*
+yarn-error.log*
+
+# macOS
+.DS_Store
+
+# VSCode
+.vscode/*
+!.vscode/extensions.json
+
+# Local Netlify folder
+.netlify

@@ -1,0 +1,114 @@
+.project-card {
+  background-color: var(--color-bg);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease;
+  height: 100%;
+}
+
+.project-card:hover {
+  border-color: var(--color-green);
+}
+
+.project-card-inner {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.project-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.project-number {
+  font-family: var(--font-grotesk);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-green);
+  letter-spacing: 0.1em;
+}
+
+.project-badge {
+  font-family: var(--font-grotesk);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-bg);
+  background-color: var(--color-green);
+  padding: 3px 8px;
+}
+
+.project-title {
+  font-family: var(--font-grotesk);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+
+.project-description {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  color: rgba(228, 229, 230, 0.65);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.project-tech {
+  font-family: var(--font-grotesk);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-green);
+  border: 1px solid rgba(175, 249, 1, 0.25);
+  padding: 4px 10px;
+}
+
+.project-links {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  justify-content: flex-end;
+}
+
+.project-link {
+  font-family: var(--font-grotesk);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-platinum);
+  transition: color 0.2s ease;
+}
+
+.project-link:hover {
+  color: var(--color-green);
+}
+
+.project-link-demo {
+  font-family: var(--font-grotesk);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-green);
+  transition: color 0.2s ease;
+}
+
+.project-link-demo:hover {
+  color: var(--color-green-light);
+}

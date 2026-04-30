@@ -1,0 +1,138 @@
+.contact {
+  background-color: var(--color-bg);
+  padding: 120px 40px;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-intro p {
+  font-family: var(--font-inter);
+  font-size: 16px;
+  color: rgba(228, 229, 230, 0.8);
+  line-height: 1.8;
+}
+
+.contact-intro strong {
+  color: var(--color-green);
+}
+
+.contact-email-link {
+  font-family: var(--font-grotesk);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-platinum);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 4px;
+  width: fit-content;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-email-link:hover {
+  color: var(--color-green);
+  border-color: var(--color-green);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-field-label {
+  font-family: var(--font-grotesk);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-green);
+}
+
+.contact-input,
+.contact-textarea {
+  background-color: var(--color-bg-dark);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  font-family: var(--font-inter);
+  font-size: 15px;
+  padding: 14px 16px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s ease;
+  resize: none;
+}
+
+.contact-input::placeholder,
+.contact-textarea::placeholder {
+  color: rgba(228, 229, 230, 0.3);
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+  border-color: var(--color-green);
+}
+
+.contact-submit-btn {
+  font-family: var(--font-grotesk);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: var(--color-green);
+  color: var(--color-bg);
+  border: none;
+  padding: 16px 32px;
+  cursor: pointer;
+  width: fit-content;
+  transition: background-color 0.2s ease;
+}
+
+.contact-submit-btn:hover:not(:disabled) {
+  background-color: var(--color-green-light);
+}
+
+.contact-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-success {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  color: var(--color-green);
+}
+
+.contact-error {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  color: #ff4d4d;
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: 80px 24px;
+  }
+
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
