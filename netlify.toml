@@ -1,9 +1,8 @@
 [build]
+# Commande exécutée par Netlify pour builder le site
   command = "yarn build"
   publish = "dist"
+
+  # Où se trouvent les fonctions backend (formulaire de contact)
   functions = "netlify/functions"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
