@@ -3,7 +3,7 @@ import "./About.css";
 const infos = [
   {
     label: "Formation",
-    value: "Concepteur Développeur d'Applications — RNCP niv. 6",
+    value: "Concepteur Développeur d'Applications - RNCP niv. 6",
   },
   { label: "École", value: "Le Reacteur - Bootcamp" },
   { label: "Disponibilité", value: "Stage ou alternance 18 mois" },

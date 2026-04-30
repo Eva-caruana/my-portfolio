@@ -5,10 +5,19 @@ const projects = [
     title: "Oh My Skin",
     description:
       "Application e-commerce skincare développée en équipe. Questionnaire personnalisé, navigation par catégorie et marque, favoris, authentification, paiement Stripe et génération de routine PDF envoyée par email.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "Stripe", "Resend", "PDF-lib"],
+    stack: [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Axios",
+      "Stripe",
+      "Resend",
+      "PDF-lib",
+    ],
     githubFront: "https://github.com/ohmyskinroutine/OhMySkin",
     githubBack: "https://github.com/ohmyskinroutine/OhMySkin-Backend",
-    live:"https://oh-my-skin.netlify.app",
+    live: "https://oh-my-skin.netlify.app",
     isGroup: true,
   },
   {
@@ -17,7 +26,16 @@ const projects = [
     title: "Vinted Clone",
     description:
       "Marketplace d'achat et de vente de vêtements. Authentification, dépôt d'annonces, filtres de recherche par prix et paiement via Stripe.",
-    stack: ["React", "Vite", "Node.js", "Express", "MongoDB", "Stripe", "Cloudinary"],
+    stack: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Axios",
+      "Stripe",
+      "Cloudinary",
+    ],
     githubFront: "https://github.com/Eva-caruana/Projet-front-end-Vinted",
     githubBack: "https://github.com/Eva-caruana/Projet-back-end-Vinted",
     live: "https://eva-marketplace.netlify.app",
@@ -41,7 +59,13 @@ const projects = [
     title: "Airbnb Clone",
     description:
       "Application mobile de location de logements. Authentification, listings, navigation protégée et gestion du token via AsyncStorage.",
-    stack: ["React Native", "Expo Router", "Context API", "Axios", "AsyncStorage"],
+    stack: [
+      "React Native",
+      "Expo Router",
+      "Context API",
+      "Axios",
+      "AsyncStorage",
+    ],
     githubFront: "https://github.com/Eva-caruana/airbnb-project-react-native",
     githubBack: null,
     live: null,
@@ -71,6 +95,6 @@ const projects = [
     live: null,
     isGroup: false,
   },
-]
+];
 
-export default projects
+export default projects;

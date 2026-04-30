@@ -3,16 +3,60 @@
   padding: 120px 40px;
 }
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
+.projects-scroll-wrapper {
+  position: relative;
 }
 
-@media (max-width: 1024px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* buttons */
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background-color: var(--color-bg-dark);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.scroll-btn:hover {
+  background-color: var(--color-green);
+  color: var(--color-bg);
+}
+
+.scroll-btn-left {
+  left: -20px;
+}
+
+.scroll-btn-right {
+  right: -20px;
+}
+
+.projects-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  align-items: stretch;
+  gap: 26px;
+  padding-bottom: 16px;
+}
+
+.projects-grid .project-card {
+  flex: 0 0 360px;
+  height: auto;
+}
+/* Cache uniquement la scrollbar de la grille horizontale */
+.projects-grid::-webkit-scrollbar {
+  display: none;
 }
 
 @media (max-width: 768px) {
@@ -20,7 +64,7 @@
     padding: 80px 24px;
   }
 
-  .projects-grid {
-    grid-template-columns: 1fr;
+  .projects-grid .project-card {
+    flex: 0 0 280px;
   }
 }

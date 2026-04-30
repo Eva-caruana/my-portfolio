@@ -2,7 +2,10 @@ import "./Footer.css";
 
 const links = [
   { label: "GitHub", href: "https://github.com/Eva-caruana" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/eva-caruana" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/eva-caruana-4b417b13b/",
+  },
   { label: "Email", href: "mailto:evacaruanac@gmail.com" },
 ];
 
@@ -13,9 +16,6 @@ function Footer() {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-left">
-          <span className="footer-logo">
-            EC<span className="footer-dot">.</span>
-          </span>
           <p className="footer-copy">
             © {year} Eva Caruana — Développeuse Web Fullstack
           </p>
