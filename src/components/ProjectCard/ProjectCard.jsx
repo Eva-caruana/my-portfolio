@@ -10,8 +10,6 @@ function ProjectCard({ project }) {
     <article className="project-card">
       <div className="project-card-inner">
         <div className="project-card-header">
-          <span className="project-number">{number}</span>
-          {isGroup && <span className="project-badge">Groupe</span>}
         </div>
 
         <h3 className="project-title">{title}</h3>

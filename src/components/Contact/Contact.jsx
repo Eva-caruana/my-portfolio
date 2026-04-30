@@ -6,6 +6,7 @@ const initialForm = { name: "", email: "", message: "" };
 function Contact() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState("idle"); // 'idle' | 'sending' | 'success' | 'error'
+  const [errorMsg, setErrorMsg] = useState("");
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -26,6 +27,8 @@ function Contact() {
         setStatus("success");
         setForm(initialForm);
       } else {
+        const data = await res.json();
+        setErrorMsg(data.error || "Une erreur est survenue.");
         setStatus("error");
       }
     } catch {
@@ -49,12 +52,6 @@ function Contact() {
               Vous recherchez une développeuse pour une alternance ou un stage ?
               N'hésitez pas à me contacter, je serai ravie d'échanger avec vous.
             </p>
-            <a
-              href="mailto:evacaruanac@gmail.com"
-              className="contact-email-link"
-            >
-              evacaruanac@gmail.com
-            </a>
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit}>
@@ -121,8 +118,7 @@ function Contact() {
             )}
             {status === "error" && (
               <p className="contact-error">
-                Une erreur est survenue. Écrivez-moi directement:
-                evacaruanac@gmail.com
+                {errorMsg}. Écrivez-moi directement : evacaruanac@gmail.com
               </p>
             )}
           </form>
