@@ -5,7 +5,9 @@
   right: 0;
   z-index: 100;
   padding: 24px 40px;
-  transition: background-color 0.3s ease, padding 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    padding 0.3s ease;
 }
 
 .navbar-scrolled {
@@ -88,20 +90,29 @@
   width: 24px;
   height: 2px;
   background-color: var(--color-white);
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
 }
 
+/* Burger X animation when menu is open and closed*/
+
 .navbar-menu-btn.is-open span:nth-child(1) {
+  /* Top bar: moves down 7px then rotates 45° */
   transform: translateY(7px) rotate(45deg);
 }
 
 .navbar-menu-btn.is-open span:nth-child(2) {
+  /* Middle bar: disappears */
   opacity: 0;
 }
 
 .navbar-menu-btn.is-open span:nth-child(3) {
+  /* Bottom bar: moves up 7px then rotates -45° */
   transform: translateY(-7px) rotate(-45deg);
 }
+
+/* Responsive  */
 
 @media (max-width: 768px) {
   .navbar {

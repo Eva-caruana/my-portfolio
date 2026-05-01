@@ -4,6 +4,7 @@
 }
 
 .about-content {
+  /* grid display */
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 80px;
@@ -23,41 +24,13 @@
   line-height: 1.8;
 }
 
+/* Bold */
 .about-highlight {
   color: white;
   font-weight: 500;
 }
 
-.about-availability {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 8px;
-  font-family: var(--font-grotesk);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-green);
-}
-
-.about-avail-dot {
-  width: 8px;
-  height: 8px;
-  background-color: var(--color-green);
-  border-radius: 50%;
-  display: block;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.3;
-  }
-}
-
+/*Right column */
 .about-infos {
   display: flex;
   flex-direction: column;
@@ -89,6 +62,8 @@
   font-size: 16px;
   color: var(--color-white);
 }
+
+/* Responvive */
 
 @media (max-width: 768px) {
   .about {

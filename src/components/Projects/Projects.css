@@ -7,7 +7,7 @@
   position: relative;
 }
 
-/* buttons */
+/*Arrow buttons */
 .scroll-btn {
   position: absolute;
   top: 50%;
@@ -16,13 +16,14 @@
   background-color: var(--color-bg-dark);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--color-white);
-  font-size: 28px;
-  width: 40px;
-  height: 40px;
+  font-size: 36px;
+  width: 52px;
+  height: 52px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -34,11 +35,11 @@
 }
 
 .scroll-btn-left {
-  left: -20px;
+  left: -45px;
 }
 
 .scroll-btn-right {
-  right: -20px;
+  right: -45px;
 }
 
 .projects-grid {
@@ -54,10 +55,12 @@
   flex: 0 0 360px;
   height: auto;
 }
-/* Cache uniquement la scrollbar de la grille horizontale */
+/* Only hides horizontal scrollbar */
 .projects-grid::-webkit-scrollbar {
   display: none;
 }
+
+/* Responsive */
 
 @media (max-width: 768px) {
   .projects {

@@ -36,7 +36,9 @@
   background-color: var(--color-bg-dark);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 8px 14px;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
   cursor: default;
 }
 
@@ -44,6 +46,8 @@
   border-color: var(--color-green);
   color: var(--color-green);
 }
+
+/* Responsive */
 
 @media (max-width: 768px) {
   .skills {

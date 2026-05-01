@@ -1,7 +1,7 @@
 import "./Hero.css";
 import evaImg from "../../assets/img/eva.webp";
 
-function Hero() {
+const Hero = () => {
   return (
     <section id="hero" className="hero">
       <div className="hero-container">
@@ -21,8 +21,7 @@ function Hero() {
             <div className="hero-separator"></div>
 
             <p className="hero-tagline">
-              <span>Développeuse web &amp; mobile en reconversion,</span>
-              <span>sensibilité e-commerce et UX.</span>
+              <span>Développeuse FullStack web &amp; mobile</span>
             </p>
 
             <p className="hero-stack">

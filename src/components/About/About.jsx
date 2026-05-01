@@ -11,7 +11,7 @@ const infos = [
   { label: "Email", value: "evacaruanac@gmail.com" },
 ];
 
-function About() {
+const About = () => {
   return (
     <section id="about" className="about">
       <div className="section-container">

@@ -9,7 +9,8 @@ const links = [
   { label: "Email", href: "mailto:evacaruanac@gmail.com" },
 ];
 
-function Footer() {
+const Footer = () => {
+  //Dynamic date display
   const year = new Date().getFullYear();
 
   return (
@@ -17,7 +18,7 @@ function Footer() {
       <div className="footer-container">
         <div className="footer-left">
           <p className="footer-copy">
-            © {year} Eva Caruana — Développeuse Web Fullstack
+            © {year} Eva Caruana — Développeuse Web &amp; Mobile FullStack
           </p>
         </div>
         <div className="footer-links">
@@ -25,7 +26,9 @@ function Footer() {
             <a
               key={link.label}
               href={link.href}
+              // Open external links (http) in a new tab — mailto links stay in the same tab
               target={link.href.startsWith("http") ? "_blank" : undefined}
+              // noreferrer prevents the external site from knowing where the visitor came from
               rel={link.href.startsWith("http") ? "noreferrer" : undefined}
               className="footer-link"
             >

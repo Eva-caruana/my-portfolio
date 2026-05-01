@@ -1,7 +1,7 @@
 import "./Skills.css";
 import skills from "../../data/skills";
 
-function Skills() {
+const Skills = () => {
   return (
     <section id="skills" className="skills">
       <div className="section-container">

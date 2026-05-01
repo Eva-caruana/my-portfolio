@@ -1,4 +1,4 @@
-/* ───── Variables globales ───── */
+/* ───── Global variables ───── */
 :root {
   --color-bg: #000000;
   --color-bg-dark: #202020;
@@ -30,7 +30,7 @@ img {
   display: block;
 }
 
-/* ───── Scrollbar verticale ───── */
+/* ───── vertical scrollbar  ───── */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -43,17 +43,21 @@ img {
   background-color: var(--color-green);
 }
 
-/* ───── Classes réutilisables pour chaque section ───── */
+/* ───── reusable classNames used in every section ───── */
+
+/* Centers content and limits max width — used as inner wrapper in each section */
 .section-container {
   max-width: 1200px;
   margin: 0 auto;
   position: relative;
 }
 
+/* Wraps the section title block and adds spacing below it */
 .section-header {
   margin-bottom: 60px;
 }
 
+/* Small green uppercase text above the title (e.g. "À propos", "Projets") */
 .section-label {
   font-family: var(--font-grotesk);
   font-size: 12px;
@@ -64,6 +68,7 @@ img {
   margin-bottom: 12px;
 }
 
+/* Main title of each section */
 .section-title {
   font-family: var(--font-grotesk);
   font-size: clamp(32px, 5vw, 56px);
@@ -73,12 +78,14 @@ img {
   margin-bottom: 20px;
 }
 
+/* Green horizontal line displayed under the title */
 .section-separator {
   width: 56px;
   height: 3px;
   background-color: var(--color-green);
 }
 
+/* Small green section number displayed above the label (e.g. "01", "02") */
 .section-num {
   display: block;
   font-family: var(--font-grotesk);

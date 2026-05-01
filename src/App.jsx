@@ -7,7 +7,7 @@ import Projects from "./components/Projects/Projects";
 import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer/Footer";
 
-function App() {
+const App = () => {
   return (
     <>
       <Navbar />

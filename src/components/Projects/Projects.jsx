@@ -3,20 +3,22 @@ import "./Projects.css";
 import ProjectCard from "../ProjectCard/ProjectCard";
 import projects from "../../data/projects";
 
-function Projects() {
+// Projects does a loop on projects and display projectCard
+
+const Projects = () => {
   // useRef pointe directement sur l'élément DOM de la grille
   // sans déclencher de re-rendu contrairement à useState
   const gridRef = useRef(null);
 
   // scrollBy déplace le scroll du container d'un montant en pixels
   // "smooth" rend le défilement animé
-  function scrollLeft() {
+  const scrollLeft = () => {
     gridRef.current.scrollBy({ left: -400, behavior: "smooth" });
-  }
+  };
 
-  function scrollRight() {
+  const scrollRight = () => {
     gridRef.current.scrollBy({ left: 400, behavior: "smooth" });
-  }
+  };
 
   return (
     <section id="projects" className="projects">
@@ -48,6 +50,6 @@ function Projects() {
       </div>
     </section>
   );
-}
+};
 
 export default Projects;

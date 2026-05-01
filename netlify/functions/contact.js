@@ -1,45 +1,53 @@
 import { Resend } from "resend";
 
+// Initialize Resend with the API key stored in environment variables
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-export const handler = async (event) => {
-  if (event.httpMethod !== "POST") {
+// Netlify calls this handler function when the endpoint receives a request
+export const handler = async (ev) => {
+  // Only allow POST requests
+  if (ev.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
 
-  const { name, email, message } = JSON.parse(event.body);
+  // ev.body is a JSON string parse it to get a JS object
+  const body = JSON.parse(ev.body);
+  const name = body.name;
+  const email = body.email;
+  const message = body.message;
 
+  // Return an error if a field is missing
   if (!name || !email || !message) {
     return {
       statusCode: 400,
-      body: JSON.stringify({ error: "Champs manquants" }),
+      body: JSON.stringify({ error: "Champs manquants." }),
     };
   }
 
-  // Vérifie que l'email a un format valide (ex: nom@domaine.com)
-  // Sans ça, Resend rejette la requête silencieusement
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // Validate email format before sending to Resend, without this, Resend silently fails (returns 200 but sends nothing
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; //email in valid format
   if (!emailRegex.test(email)) {
     return {
       statusCode: 400,
-      body: JSON.stringify({ error: "Email invalide" }),
+      body: JSON.stringify({ error: "Email invalide." }),
     };
   }
 
-  // Remplace les caractères HTML spéciaux par leur version inoffensive
-  // Empêche quelqu'un d'injecter du code malveillant via le champ message
-  // Ex : <script> devient &lt;script&gt; — affiché comme texte, pas exécuté
-  function sanitize(str) {
+  // Escape HTML special characters to prevent code injection via the message field
+  // e.g. <script> becomes &lt;script&gt; — displayed as text, not executed
+  const sanitize = (str) => {
     return str
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
-  }
+  };
 
   const safeName = sanitize(name);
+  // Also convert line breaks to <br> so they render correctly in the email
   const safeMessage = sanitize(message).replace(/\n/g, "<br>");
 
   try {
+    // Send the email via Resend
     await resend.emails.send({
       from: "Portfolio <onboarding@resend.dev>",
       to: "evacaruanac@gmail.com",
@@ -51,6 +59,7 @@ export const handler = async (event) => {
         <p><strong>Message :</strong></p>
         <p>${safeMessage}</p>
       `,
+      // replyTo allows replying directly to the sender from the email client
       replyTo: email,
     });
 
@@ -58,11 +67,11 @@ export const handler = async (event) => {
       statusCode: 200,
       body: JSON.stringify({ success: true }),
     };
-  } catch (error) {
-    console.error(error);
+  } catch (err) {
+    console.error(err);
     return {
       statusCode: 500,
-      body: JSON.stringify({ error: "Erreur lors de l'envoi" }),
+      body: JSON.stringify({ error: "Erreur lors de l'envoi." }),
     };
   }
 };

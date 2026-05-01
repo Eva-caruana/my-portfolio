@@ -1,37 +1,49 @@
 import { useState } from "react";
 import "./Contact.css";
 
-const initialForm = { name: "", email: "", message: "" };
-
-function Contact() {
-  const [form, setForm] = useState(initialForm);
+const Contact = () => {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [status, setStatus] = useState("idle"); // 'idle' | 'sending' | 'success' | 'error'
   const [errorMsg, setErrorMsg] = useState("");
 
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  }
+  // onChange fonction for inputs
+  const handleChange = (setter) => {
+    return (ev) => {
+      setter(ev.target.value);
+    };
+  };
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  // function activated with send input
+  const handleSubmit = async (ev) => {
+    //avoid page refresh
+    ev.preventDefault();
+    // activate sendind status
     setStatus("sending");
 
     try {
+      //send form infos to netlify function, JSON.stringify convert the object in Json to send it
       const res = await fetch("/.netlify/functions/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ name: name, email: email, message: message }),
       });
-
+      //if success empty inputs
       if (res.ok) {
         setStatus("success");
-        setForm(initialForm);
+        setName("");
+        setEmail("");
+        setMessage("");
       } else {
+        // iff err on read error msg received by function and display it
         const data = await res.json();
         setErrorMsg(data.error || "Une erreur est survenue.");
         setStatus("error");
       }
-    } catch {
+      // iff fail error msg
+    } catch (err) {
+      setErrorMsg("Une erreur est survenue.");
       setStatus("error");
     }
   }
@@ -45,7 +57,7 @@ function Contact() {
           <h2 className="section-title">Parlons-en.</h2>
           <div className="section-separator"></div>
         </div>
-
+        {/* left column */}
         <div className="contact-content">
           <div className="contact-intro">
             <p>
@@ -53,7 +65,7 @@ function Contact() {
               N'hésitez pas à me contacter, je serai ravie d'échanger avec vous.
             </p>
           </div>
-
+          {/* Right column */}
           <form className="contact-form" onSubmit={handleSubmit}>
             <div className="contact-field">
               <label htmlFor="name" className="contact-field-label">
@@ -63,8 +75,8 @@ function Contact() {
                 type="text"
                 id="name"
                 name="name"
-                value={form.name}
-                onChange={handleChange}
+                value={name}
+                onChange={handleChange(setName)}
                 required
                 className="contact-input"
                 placeholder="Nom"
@@ -79,8 +91,8 @@ function Contact() {
                 type="email"
                 id="email"
                 name="email"
-                value={form.email}
-                onChange={handleChange}
+                value={email}
+                onChange={handleChange(setEmail)}
                 required
                 className="contact-input"
                 placeholder="Email"
@@ -94,8 +106,8 @@ function Contact() {
               <textarea
                 id="message"
                 name="message"
-                value={form.message}
-                onChange={handleChange}
+                value={message}
+                onChange={handleChange(setMessage)}
                 required
                 className="contact-textarea"
                 placeholder="Message"
@@ -104,7 +116,6 @@ function Contact() {
             </div>
 
             <button
-              type="submit"
               className="contact-submit-btn"
               disabled={status === "sending"}
             >
@@ -118,7 +129,7 @@ function Contact() {
             )}
             {status === "error" && (
               <p className="contact-error">
-                {errorMsg}. Écrivez-moi directement : evacaruanac@gmail.com
+                {errorMsg} Écrivez-moi directement : evacaruanac@gmail.com
               </p>
             )}
           </form>
