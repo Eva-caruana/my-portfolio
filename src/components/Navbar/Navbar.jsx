@@ -32,7 +32,7 @@ const Navbar = () => {
         {/* Burger button — animates into an X when open (CSS handles the animation) */}
         <button
           className={`navbar-menu-btn ${menuOpen ? "is-open" : ""}`}
-          //onClick invert the state isf true false if false true =toggle open & close
+          //onClick invert the state if true false if false true =toggle open & close
           onClick={() => setMenuOpen(!menuOpen)}
           // accessibility lectures change in function of the menu
           aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
@@ -71,6 +71,6 @@ const Navbar = () => {
       </nav>
     </header>
   );
-}
+};
 
 export default Navbar;
