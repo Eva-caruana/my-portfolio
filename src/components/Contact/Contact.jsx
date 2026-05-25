@@ -46,7 +46,7 @@ const Contact = () => {
       setErrorMsg("Une erreur est survenue.");
       setStatus("error");
     }
-  }
+  };
 
   return (
     <section id="contact" className="contact">
@@ -129,7 +129,7 @@ const Contact = () => {
             )}
             {status === "error" && (
               <p className="contact-error">
-                {errorMsg} Écrivez-moi directement : evacaruanac@gmail.com
+                {errorMsg} Écrivez-moi directement à evacaruanac@gmail.com
               </p>
             )}
           </form>
@@ -137,6 +137,6 @@ const Contact = () => {
       </div>
     </section>
   );
-}
+};
 
 export default Contact;

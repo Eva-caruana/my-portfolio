@@ -81,7 +81,17 @@ const projects = [
     stack: ["React", "Vite", "JavaScript", "CSS"],
     githubFront: "https://github.com/Eva-caruana/Projet-React---Netflix",
     githubBack: null,
-    live: null,
+    live: "https://front-end-movie-project.netlify.app/",
+  },
+  {
+    id: 7,
+    title: "Emoji Search",
+    description:
+      "Application React de recherche d'emojis par mot-clé avec copie en un clic dans le presse-papier.",
+    stack: ["React", "Vite", "JavaScript", "CSS"],
+    githubFront: "https://github.com/Eva-caruana/emoji-search",
+    githubBack: null,
+    live: "https://my-emoji-search.netlify.app/",
   },
 ];
 
