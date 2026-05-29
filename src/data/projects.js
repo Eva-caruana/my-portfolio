@@ -16,7 +16,7 @@ const projects = [
     ],
     githubFront: "https://github.com/ohmyskinroutine/OhMySkin",
     githubBack: "https://github.com/ohmyskinroutine/OhMySkin-Backend",
-    live: "https://oh-my-skin.netlify.app",
+    // live: "https://oh-my-skin.netlify.app",
   },
   {
     id: 2,
